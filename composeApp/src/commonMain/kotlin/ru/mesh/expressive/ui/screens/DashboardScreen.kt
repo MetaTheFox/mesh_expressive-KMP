@@ -134,6 +134,10 @@ fun DashboardScreen(
 
     DashboardContent(
         profile = profile,
+        hideStudentName = hideStudentName,
+        hideSchool = hideSchool,
+        hideClass = hideClass,
+        hideMoskvenokBalance = hideMoskvenokBalance,
         scheduleToday = filteredToday,
         scheduleTomorrow = filteredTomorrow,
         homeworkList = homeworkList,
@@ -279,6 +283,10 @@ fun DashboardScreen(
 @Composable
 fun DashboardContent(
     profile: StudentProfile,
+    hideStudentName: Boolean = false,
+    hideSchool: Boolean = false,
+    hideClass: Boolean = false,
+    hideMoskvenokBalance: Boolean = false,
     scheduleToday: List<LessonScheduleItem>,
     scheduleTomorrow: List<LessonScheduleItem>,
     homeworkList: List<HomeworkItem>,
