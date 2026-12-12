@@ -107,6 +107,7 @@ fun ZoomControlsPill(
 @Composable
 fun LessonDetailBottomSheet(viewModel: MeshMainViewModel) {
     val selectedLesson by viewModel.selectedLessonForDetails.collectAsState()
+    val hideTeachers by viewModel.hideTeachers.collectAsState()
     val isLoading by viewModel.isLessonDetailsLoading.collectAsState()
     val isUploadingWorkPhoto by viewModel.isUploadingWorkPhoto.collectAsState()
     val uploadedWorkPhotosMap by viewModel.uploadedWorkPhotos.collectAsState()
@@ -316,7 +317,7 @@ fun LessonDetailBottomSheet(viewModel: MeshMainViewModel) {
                         val isElectronic = lesson.isElectronicLesson && !lesson.isCanceled
                         val hasTime = lesson.startTime.isNotBlank() && lesson.endTime.isNotBlank()
                         val hasRoom = lesson.room.isNotBlank() && !(isElectronic && lesson.room == "Кабинет")
-                        val hasTeacher = lesson.teacherName.isNotBlank() && lesson.teacherName != "Учитель"
+                        val hasTeacher = !hideTeachers && lesson.teacherName.isNotBlank() && lesson.teacherName != "Учитель"
                         val isControlWork = lesson.isControlWork ||
                             lesson.lessonFormName?.contains("Контрольн", ignoreCase = true) == true
                         val isReplaced = lesson.isReplaced && !lesson.isCanceled

@@ -145,6 +145,7 @@ fun ScheduleScreen(viewModel: MeshMainViewModel) {
     val showScheduleRoom by viewModel.showScheduleRoom.collectAsState()
     val showScheduleReplacement by viewModel.showScheduleReplacement.collectAsState()
     val showScheduleTeacher by viewModel.showScheduleTeacher.collectAsState()
+    val hideTeachers by viewModel.hideTeachers.collectAsState()
     val showCollegeIcons by viewModel.showCollegeIcons.collectAsState()
     var showScheduleDisplaySheet by remember { mutableStateOf(false) }
     val isRefreshing by viewModel.isRefreshing.collectAsState()
@@ -720,7 +721,7 @@ fun ScheduleScreen(viewModel: MeshMainViewModel) {
                         isHighlighted = highlightedLessonSubject?.equals(lesson.subject, ignoreCase = true) == true,
                         showRoom = showScheduleRoom,
                         showReplacement = showScheduleReplacement,
-                        showTeacher = showScheduleTeacher,
+                        showTeacher = showScheduleTeacher && !hideTeachers,
                         onClick = { viewModel.openLessonDetails(lesson) }
                     )
                 }

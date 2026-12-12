@@ -39,9 +39,12 @@ fun EventsFeedScreen(viewModel: MeshMainViewModel) {
         viewModel.markEventsFeedAsRead(events)
     }
 
+    val hideTeachers by viewModel.hideTeachers.collectAsState()
+
     EventsFeedContent(
         events = events,
         isRefreshing = isLoading || isRefreshing,
+        hideTeachers = hideTeachers,
         onRefresh = { viewModel.refreshEventsFeed() }
     )
 }
@@ -50,6 +53,7 @@ fun EventsFeedScreen(viewModel: MeshMainViewModel) {
 fun EventsFeedContent(
     events: List<FeedEventItem>,
     isRefreshing: Boolean,
+    hideTeachers: Boolean = false,
     onRefresh: () -> Unit
 ) {
     var selectedFilter by remember { mutableStateOf("Все") }
@@ -104,7 +108,7 @@ fun EventsFeedContent(
                     items = filteredEvents,
                     key = { idx, item -> "${item.id}_$idx" }
                 ) { _, item ->
-                    FeedEventCard(item = item)
+                    FeedEventCard(item = item, hideTeachers = hideTeachers)
                 }
             }
         }
@@ -112,7 +116,7 @@ fun EventsFeedContent(
 }
 
 @Composable
-private fun FeedEventCard(item: FeedEventItem) {
+private fun FeedEventCard(item: FeedEventItem, hideTeachers: Boolean = false) {
     val actionBg = when (item.actionLabel) {
         "Добавлено" -> ScoreGreenContainer
         "Удалено" -> MaterialTheme.colorScheme.errorContainer
@@ -200,7 +204,7 @@ private fun FeedEventCard(item: FeedEventItem) {
                         )
                     }
                     val metaParts = buildList {
-                        if (item.teacherName.isNotBlank()) add(item.teacherName)
+                        if (!hideTeachers && item.teacherName.isNotBlank()) add(item.teacherName)
                         if (!item.preparedForDate.isNullOrBlank() && item.preparedForDate.length >= 10) {
                             val d = item.preparedForDate
                             add("К ${d.substring(8, 10)}.${d.substring(5, 7)}")
