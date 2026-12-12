@@ -86,6 +86,10 @@ fun DashboardScreen(
     val dashboardDay by viewModel.dashboardDay.collectAsState()
     val isCompactSchedule by viewModel.isCompactSchedule.collectAsState()
     val hideExtraActivities by viewModel.hideExtraActivities.collectAsState()
+    val hideStudentName by viewModel.hideStudentName.collectAsState()
+    val hideSchool by viewModel.hideSchool.collectAsState()
+    val hideClass by viewModel.hideClass.collectAsState()
+    val hideMoskvenokBalance by viewModel.hideMoskvenokBalance.collectAsState()
     val isRefreshing by viewModel.isRefreshing.collectAsState()
     val activeGpa by viewModel.activeGpa.collectAsState()
     val dashboardGpaScope by viewModel.dashboardGpaScope.collectAsState()
@@ -688,6 +692,10 @@ fun DashboardContent(
                             block = block,
                             pairedCompactHeight = pairedCompactHeight,
                             profile = profile,
+                            hideStudentName = hideStudentName,
+                            hideSchool = hideSchool,
+                            hideClass = hideClass,
+                            hideMoskvenokBalance = hideMoskvenokBalance,
                             scheduleToday = scheduleToday,
                             scheduleTomorrow = scheduleTomorrow,
                             homeworkList = homeworkList,
@@ -747,6 +755,10 @@ fun DashboardContent(
                     block = activeDragged,
                     pairedCompactHeight = with(density) { dragInitialBounds.height.toDp() }.coerceAtMost(240.dp),
                     profile = profile,
+                    hideStudentName = hideStudentName,
+                    hideSchool = hideSchool,
+                    hideClass = hideClass,
+                    hideMoskvenokBalance = hideMoskvenokBalance,
                     scheduleToday = scheduleToday,
                     scheduleTomorrow = scheduleTomorrow,
                     homeworkList = homeworkList,
@@ -819,6 +831,10 @@ private fun DashboardBlockItemContent(
     block: DashboardBlockType,
     pairedCompactHeight: Dp?,
     profile: StudentProfile,
+    hideStudentName: Boolean = false,
+    hideSchool: Boolean = false,
+    hideClass: Boolean = false,
+    hideMoskvenokBalance: Boolean = false,
     scheduleToday: List<LessonScheduleItem>,
     scheduleTomorrow: List<LessonScheduleItem>,
     homeworkList: List<HomeworkItem>,
@@ -871,6 +887,12 @@ private fun DashboardBlockItemContent(
                         contentAlignment = Alignment.Center
                     ) {
                         when {
+                            hideStudentName -> Icon(
+                                imageVector = Icons.Rounded.Person,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimary,
+                                modifier = Modifier.size(32.dp)
+                            )
                             display.initials.isNotBlank() -> Text(
                                 text = display.initials,
                                 color = MaterialTheme.colorScheme.onPrimary,
@@ -894,27 +916,30 @@ private fun DashboardBlockItemContent(
                     Spacer(modifier = Modifier.width(16.dp))
 
                     Column(modifier = Modifier.weight(1f)) {
-                        val firstName = ProfileNameFormatter.cleanPart(profile.firstName)
+                        val firstName = if (hideStudentName) "" else ProfileNameFormatter.cleanPart(profile.firstName)
                         Text(
                             text = when {
+                                hideStudentName -> "Дневник МЭШ"
                                 firstName.isNotBlank() -> "Привет, $firstName!"
                                 display.isError || display.isLoading -> display.name
                                 else -> "Дневник МЭШ"
                             },
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = if (display.isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onPrimaryContainer
+                            color = if (display.isError && !hideStudentName) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Spacer(modifier = Modifier.height(4.dp))
-                        if (profile.className.isNotBlank() || profile.schoolName.isNotBlank()) {
+                        val visibleClass = if (hideClass) "" else profile.className
+                        val visibleSchool = if (hideSchool) "" else profile.schoolName
+                        if (visibleClass.isNotBlank() || visibleSchool.isNotBlank()) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                if (profile.className.isNotBlank()) {
+                                if (visibleClass.isNotBlank()) {
                                     Surface(
                                         shape = PillShape,
                                         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
                                     ) {
                                         Text(
-                                            text = profile.className,
+                                            text = visibleClass,
                                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.SemiBold,
@@ -923,9 +948,9 @@ private fun DashboardBlockItemContent(
                                     }
                                     Spacer(modifier = Modifier.width(8.dp))
                                 }
-                                if (profile.schoolName.isNotBlank()) {
+                                if (visibleSchool.isNotBlank()) {
                                     Text(
-                                        text = profile.schoolName,
+                                        text = visibleSchool,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
                                         maxLines = 1,
@@ -1055,7 +1080,7 @@ private fun DashboardBlockItemContent(
                     }
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = "${formatDecimal(meals.clientBalanceRub, 2)} ₽",
+                        text = if (hideMoskvenokBalance) "•••• ₽" else "${formatDecimal(meals.clientBalanceRub, 2)} ₽",
                         style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
