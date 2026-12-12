@@ -314,6 +314,9 @@ fun MeshMainApp(
     }
 
     val profile by viewModel.studentProfile.collectAsState()
+    val hideStudentName by viewModel.hideStudentName.collectAsState()
+    val hideSchool by viewModel.hideSchool.collectAsState()
+    val hideClass by viewModel.hideClass.collectAsState()
     val activeGpa by viewModel.activeGpa.collectAsState()
     val haptic = LocalHapticFeedback.current
 
@@ -1329,6 +1332,8 @@ fun MeshMainApp(
                             coroutineScope.launch { pagerState.scrollToPage(idx) }
                         }
                     },
+                    hideStudentName = hideStudentName,
+                    hideClass = hideClass,
                     modifier = if (showOnboardingGuide) {
                 Modifier.onGloballyPositioned { menuTargetRect = it.boundsInRoot() }
             } else {
@@ -1542,7 +1547,13 @@ fun MeshMainApp(
             }
             TopPullNavigationMenu(
                 state = topMenuState,
-                profile = profile,
+                profile = profile.copy(
+                    firstName = if (hideStudentName) "Профиль" else profile.firstName,
+                    lastName = if (hideStudentName) "МЭШ" else profile.lastName,
+                    middleName = if (hideStudentName) "" else profile.middleName,
+                    className = if (hideClass) "" else profile.className,
+                    schoolName = if (hideSchool) "" else profile.schoolName
+                ),
                 activeGpa = activeGpa,
                 currentTab = currentTab,
                 sections = topMenuSections,

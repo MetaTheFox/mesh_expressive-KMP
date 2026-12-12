@@ -114,6 +114,8 @@ fun DesktopNavigationRail(
     achievementEntries: List<DesktopNavEntry>,
     systemEntries: List<DesktopNavEntry>,
     onSelectTab: (MainTab) -> Unit,
+    hideStudentName: Boolean = false,
+    hideClass: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val railWidth = if (expanded) 244.dp else 76.dp
@@ -170,6 +172,8 @@ fun DesktopNavigationRail(
                 activeGpa = activeGpa,
                 expanded = expanded,
                 selected = currentTab == MainTab.SETTINGS,
+                hideStudentName = hideStudentName,
+                hideClass = hideClass,
                 onClick = { onSelectTab(MainTab.SETTINGS) }
             )
 
@@ -275,11 +279,13 @@ private fun DesktopRailProfileItem(
     activeGpa: Double,
     expanded: Boolean,
     selected: Boolean,
+    hideStudentName: Boolean = false,
+    hideClass: Boolean = false,
     onClick: () -> Unit
 ) {
-    val fullName = "${profile.firstName} ${profile.lastName}".trim().ifBlank { "Профиль МЭШ" }
-    val subtitle = if (profile.className.isNotBlank()) profile.className else "Учащийся"
-    val initials = "${profile.firstName.firstOrNull() ?: 'М'}${profile.lastName.firstOrNull() ?: 'Э'}"
+    val fullName = if (hideStudentName) "Профиль МЭШ" else "${profile.firstName} ${profile.lastName}".trim().ifBlank { "Профиль МЭШ" }
+    val subtitle = if (!hideClass && profile.className.isNotBlank()) profile.className else "Учащийся"
+    val initials = if (hideStudentName) "МЭ" else "${profile.firstName.firstOrNull() ?: 'М'}${profile.lastName.firstOrNull() ?: 'Э'}"
 
     if (expanded) {
         Surface(

@@ -275,6 +275,12 @@ fun SettingsScreen(
                                     )
                                 } else {
                                     when {
+                                        hideStudentName -> Icon(
+                                            imageVector = Icons.Rounded.Person,
+                                            contentDescription = null,
+                                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            modifier = Modifier.size(28.dp)
+                                        )
                                         display.initials.isNotBlank() -> Text(
                                             text = display.initials,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -319,21 +325,33 @@ fun SettingsScreen(
                         Spacer(modifier = Modifier.width(14.dp))
 
                         Column(modifier = Modifier.weight(1f)) {
-                            val displayName = if (viewModel.isLoggedIn) display.name else "Демо-режим"
+                            val displayName = when {
+                                !viewModel.isLoggedIn -> "Демо-режим"
+                                hideStudentName -> "Профиль МЭШ"
+                                else -> display.name
+                            }
                             Text(
                                 text = displayName,
                                 style = MaterialTheme.typography.titleLarge,
                                 fontWeight = FontWeight.Bold,
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                                color = if (viewModel.isLoggedIn && display.isError) {
+                                color = if (viewModel.isLoggedIn && display.isError && !hideStudentName) {
                                     MaterialTheme.colorScheme.error
                                 } else {
                                     MaterialTheme.colorScheme.onSurface
                                 }
                             )
+                            val subParts = listOfNotNull(
+                                profile.className.takeIf { !hideClass && it.isNotBlank() },
+                                profile.schoolName.takeIf { !hideSchool && it.isNotBlank() }
+                            )
                             Text(
-                                text = if (viewModel.isLoggedIn) "${profile.className} • ${profile.schoolName}" else "Локальные демо-данные",
+                                text = if (viewModel.isLoggedIn) {
+                                    subParts.joinToString(" • ").ifBlank { "Московская электронная школа" }
+                                } else {
+                                    "Локальные демо-данные"
+                                },
                                 style = MaterialTheme.typography.bodySmall,
                                 maxLines = 1,
                                 overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
