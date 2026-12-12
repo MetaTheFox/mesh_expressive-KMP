@@ -31,7 +31,7 @@ class GitHubUpdateManager(
     private val httpClient: HttpClient = createConfiguredHttpClient()
 ) {
     companion object {
-        private const val GITHUB_REPO = "ametistik1337/mesh_expressive"
+        private const val GITHUB_REPO = "MetaTheFox/mesh_expressive-KMP"
         private const val BUFFER_SIZE = 32 * 1024
     }
 
