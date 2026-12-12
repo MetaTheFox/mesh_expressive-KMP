@@ -150,6 +150,21 @@ class MeshMainViewModel(
     private val _hideEmptyScheduleDays = MutableStateFlow(sessionManager.hideEmptyScheduleDays)
     val hideEmptyScheduleDays: StateFlow<Boolean> = _hideEmptyScheduleDays.asStateFlow()
 
+    private val _hideStudentName = MutableStateFlow(sessionManager.hideStudentName)
+    val hideStudentName: StateFlow<Boolean> = _hideStudentName.asStateFlow()
+
+    private val _hideSchool = MutableStateFlow(sessionManager.hideSchool)
+    val hideSchool: StateFlow<Boolean> = _hideSchool.asStateFlow()
+
+    private val _hideClass = MutableStateFlow(sessionManager.hideClass)
+    val hideClass: StateFlow<Boolean> = _hideClass.asStateFlow()
+
+    private val _hideTeachers = MutableStateFlow(sessionManager.hideTeachers)
+    val hideTeachers: StateFlow<Boolean> = _hideTeachers.asStateFlow()
+
+    private val _hideMoskvenokBalance = MutableStateFlow(sessionManager.hideMoskvenokBalance)
+    val hideMoskvenokBalance: StateFlow<Boolean> = _hideMoskvenokBalance.asStateFlow()
+
     private val _gpaTargetScore = MutableStateFlow(sessionManager.gpaTargetScore)
     val gpaTargetScore: StateFlow<Float> = _gpaTargetScore.asStateFlow()
 
@@ -1570,6 +1585,31 @@ class MeshMainViewModel(
     fun toggleHideEmptyScheduleDays(enabled: Boolean) {
         sessionManager.hideEmptyScheduleDays = enabled
         _hideEmptyScheduleDays.value = enabled
+    }
+
+    fun toggleHideStudentName(enabled: Boolean) {
+        sessionManager.hideStudentName = enabled
+        _hideStudentName.value = enabled
+    }
+
+    fun toggleHideSchool(enabled: Boolean) {
+        sessionManager.hideSchool = enabled
+        _hideSchool.value = enabled
+    }
+
+    fun toggleHideClass(enabled: Boolean) {
+        sessionManager.hideClass = enabled
+        _hideClass.value = enabled
+    }
+
+    fun toggleHideTeachers(enabled: Boolean) {
+        sessionManager.hideTeachers = enabled
+        _hideTeachers.value = enabled
+    }
+
+    fun toggleHideMoskvenokBalance(enabled: Boolean) {
+        sessionManager.hideMoskvenokBalance = enabled
+        _hideMoskvenokBalance.value = enabled
     }
 
     fun setGpaTargetScore(target: Float) {

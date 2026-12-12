@@ -85,6 +85,11 @@ fun SettingsScreen(
     val enableSpringPhysics by viewModel.enableSpringPhysics.collectAsState()
     val hideEmptyScheduleDays by viewModel.hideEmptyScheduleDays.collectAsState()
     val hideExtraActivities by viewModel.hideExtraActivities.collectAsState()
+    val hideStudentName by viewModel.hideStudentName.collectAsState()
+    val hideSchool by viewModel.hideSchool.collectAsState()
+    val hideClass by viewModel.hideClass.collectAsState()
+    val hideTeachers by viewModel.hideTeachers.collectAsState()
+    val hideMoskvenokBalance by viewModel.hideMoskvenokBalance.collectAsState()
     val gpaTargetScore by viewModel.gpaTargetScore.collectAsState()
     val autoRefreshMinutes by viewModel.autoRefreshMinutes.collectAsState()
     val gamification by viewModel.gamificationProfile.collectAsState()
@@ -491,6 +496,58 @@ fun SettingsScreen(
                             }
                         }
                     }
+                }
+            }
+        }
+
+        // Section: Приватность
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                SettingsSectionHeader("Приватность")
+                ExpressiveSegmentedCard(index = 0, count = 5) {
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.PersonOff,
+                        title = "Скрывать ФИО ученика",
+                        subtitle = "Скрыть имя и фамилию ученика в интерфейсе",
+                        isChecked = hideStudentName,
+                        onCheckedChange = { viewModel.toggleHideStudentName(it) }
+                    )
+                }
+                ExpressiveSegmentedCard(index = 1, count = 5) {
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.DomainDisabled,
+                        title = "Скрывать школу",
+                        subtitle = "Скрыть название образовательного учреждения",
+                        isChecked = hideSchool,
+                        onCheckedChange = { viewModel.toggleHideSchool(it) }
+                    )
+                }
+                ExpressiveSegmentedCard(index = 2, count = 5) {
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.Groups,
+                        title = "Скрывать класс",
+                        subtitle = "Скрыть номер и букву класса",
+                        isChecked = hideClass,
+                        onCheckedChange = { viewModel.toggleHideClass(it) }
+                    )
+                }
+                ExpressiveSegmentedCard(index = 3, count = 5) {
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.VisibilityOff,
+                        title = "Скрывать учителей",
+                        subtitle = "Скрыть имена учителей в расписании и уведомлениях",
+                        isChecked = hideTeachers,
+                        onCheckedChange = { viewModel.toggleHideTeachers(it) }
+                    )
+                }
+                ExpressiveSegmentedCard(index = 4, count = 5) {
+                    SettingsToggleRow(
+                        icon = Icons.Rounded.CreditCardOff,
+                        title = "Скрывать баланс «Москвёнка»",
+                        subtitle = "Скрыть баланс карты питания на главной странице",
+                        isChecked = hideMoskvenokBalance,
+                        onCheckedChange = { viewModel.toggleHideMoskvenokBalance(it) }
+                    )
                 }
             }
         }

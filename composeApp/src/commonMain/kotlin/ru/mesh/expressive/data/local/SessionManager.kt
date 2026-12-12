@@ -389,6 +389,26 @@ class SessionManager(
         get() = settings.getBoolean("hide_empty_schedule_days", false)
         set(value) = settings.putBoolean("hide_empty_schedule_days", value)
 
+    var hideStudentName: Boolean
+        get() = settings.getBoolean("privacy_hide_student_name", false)
+        set(value) = settings.putBoolean("privacy_hide_student_name", value)
+
+    var hideSchool: Boolean
+        get() = settings.getBoolean("privacy_hide_school", false)
+        set(value) = settings.putBoolean("privacy_hide_school", value)
+
+    var hideClass: Boolean
+        get() = settings.getBoolean("privacy_hide_class", false)
+        set(value) = settings.putBoolean("privacy_hide_class", value)
+
+    var hideTeachers: Boolean
+        get() = settings.getBoolean("privacy_hide_teachers", false)
+        set(value) = settings.putBoolean("privacy_hide_teachers", value)
+
+    var hideMoskvenokBalance: Boolean
+        get() = settings.getBoolean("privacy_hide_moskvenok_balance", false)
+        set(value) = settings.putBoolean("privacy_hide_moskvenok_balance", value)
+
     var gpaTargetScore: Float
         get() = settings.getFloat("gpa_target_score", 4.60f)
         set(value) = settings.putFloat("gpa_target_score", value)
